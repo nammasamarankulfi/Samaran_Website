@@ -48,7 +48,7 @@ const HomeSection = () => {
           variants={fadeUp}
         >
           <h1
-            className="text-5xl sm:text-6xl lg:text-7xl font-serif leading-tight mt-13 mb-3"
+            className="text-5xl sm:text-6xl lg:text-7xl font-serif leading-tight lg:mt-13 mt-20 mb-3"
             style={{
               fontFamily: "var(--font-berkshire)",
               textShadow: "3px 3px 8px rgba(0,0,0,0.6)",
@@ -69,7 +69,7 @@ const HomeSection = () => {
             consistency.
           </h2>
 
-          <div className="flex gap-4 flex-wrap">
+          <div className="flex gap-4">
             <Link
               href="/products"
               className="
@@ -102,7 +102,7 @@ const HomeSection = () => {
 
         <aside className="relative flex flex-col items-center md:items-end mb-50">
           <motion.blockquote
-            className="text-xl sm:text-2xl font-serif text-right max-w-xs relative -bottom-58 lg:left-30 left-0 lg:bottom-1 md:max-w-md"
+            className="text-xl sm:text-2xl font-serif text-right max-w-xs relative -bottom-55 lg:left-30 left-0 lg:bottom-1 md:max-w-md"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}

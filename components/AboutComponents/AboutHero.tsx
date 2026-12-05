@@ -11,10 +11,13 @@ function AboutHero() {
     <section className="relative max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-28 lg:pt-36 pb-20">
 
         <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase text-[#557763]">
-          <span className="w-8 h-px bg-[#557763]" />
-          Samaran Foods
-          <span>/</span>
+         
+          <h2>Samaran Foods
+            <span> / </span>
           About Us
+
+          </h2>
+          
         </div>
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center mt-5">
@@ -69,16 +72,16 @@ function AboutHero() {
                 />
               </div>
 
-              <div className="absolute -bottom-5 right-0 bg-white p-5 sm:p-6 shadow-xl shadow-[#1B4332]/10 rounded-xl max-w-[230px]">
+              <div className="absolute -bottom-5 right-0 bg-white p-5 sm:p-6 shadow-xl shadow-[#1B4332]/10 rounded-xl w-[180px] lg:w-[230px]">
                 <div className="flex items-center gap-2 text-[#64866E]">
                   <Sparkles size={16} />
                   <span className="text-[10px] font-bold tracking-widest uppercase">
                     Our Philosophy
                   </span>
                 </div>
-                <p className="mt-3 text-lg font-semibold leading-snug">
+                <p className="mt-3 lg:text-lg text-md font-semibold leading-snug">
                   தரம் என்பது எங்கள்
-                  <span className="text-[#63846D]"> அடையாளம்.</span>
+                  <span className="text-[#63846D]  text-md"> அடையாளம்.</span>
                 </p>
               </div>
 

@@ -9,13 +9,13 @@ const Mission = () => {
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 relative">
 
-          <div className="text-center max-w-2xl mx-auto mb-20">
+          <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-15">
 
             <p className="text-xs tracking-[0.25em] uppercase text-[#B2CDB5]">
               What Drives Us
             </p>
 
-            <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight mt-5">
+            <h2 className="text-2xl sm:text-6xl font-semibold tracking-tight mt-5">
               எங்கள் நோக்கமும்
               <br />
               <span className="italic font-normal text-[#B2CDB5]">

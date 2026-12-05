@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 
 function WhyChooseUs() {
   return (
-      <section className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-24 sm:py-15">
+      <section className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-15">
 
         <div className="grid lg:grid-cols-12 gap-14">
 

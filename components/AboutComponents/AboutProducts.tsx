@@ -42,7 +42,7 @@ function AboutProducts() {
 
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 gap-10">
 
             {AboutProductPage.map((item, index) => (
               <motion.article
@@ -55,7 +55,7 @@ function AboutProducts() {
                 className="group cursor-pointer"
               >
 
-                <div className="relative overflow-hidden rounded-2xl bg-[#E3DED1] aspect-[4/4.2]">
+                <div className="relative overflow-hidden rounded-2xl bg-[#c6961c] aspect-[4/4.2]">
 
                   <Image
                     src={item.img}

@@ -360,11 +360,14 @@ const ProductClient = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
               viewport={{ once: true, amount: 0.15 }}
-              className="group relative grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-[2.5rem] p-5 sm:p-8 lg:p-11 shadow-[0_20px_60px_rgba(29,60,106,0.06)] hover:shadow-[0_32px_85px_rgba(29,60,106,0.12)] border border-amber-950/[0.07] transition-all duration-500"
+              className="group relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center bg-white rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-6 lg:p-11 shadow-[0_20px_60px_rgba(29,60,106,0.06)] hover:shadow-[0_32px_85px_rgba(29,60,106,0.12)] border border-amber-950/[0.07] transition-all duration-500"
+            
+            
+            
             >
               {/* IMAGE COLUMN */}
 {item.newLaunch && (
-  <div className="absolute top-0 right-5 z-30 md:w-[145px] w-[100px]">
+  <div className="absolute top-0 right-5 z-30 md:w-[145px] w-[90px]">
 
     {/* Fixed orange hook */}
     <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
@@ -420,7 +423,7 @@ const ProductClient = () => {
 
         <div className="relative z-10">
 
-          <p className="text-[8px] font-black tracking-[2px] text-orange-600">
+          <p className="text-[8px] font-black md:tracking-[2px] text-orange-600">
             ✦ JUST ARRIVED ✦
           </p>
 
@@ -453,10 +456,11 @@ const ProductClient = () => {
               >
                 <div className="relative w-full max-w-[560px]">
                   <div
-                    className={`absolute -inset-4 rounded-[2.25rem] bg-gradient-to-tr ${item.theme.glow} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500`}
+                    className={`absolute -inset-2 lg:-inset-4 rounded-[2.25rem] bg-gradient-to-tr ${item.theme.glow} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500`}
                   />
 
-                  <div className="relative overflow-hidden rounded-[2rem] bg-[#FAF6EE] p-3 ring-1 ring-amber-950/10 shadow-md">
+                  <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-[#FAF6EE] p-2 sm:p-3 ring-1 ring-amber-950/10 shadow-md">
+                  {/* <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-[#FAF6EE] p-2 sm:p-3"> */}
                     <div className="relative overflow-hidden rounded-[1.5rem]">
                       <Image
                         src={item.image}
@@ -505,7 +509,7 @@ const ProductClient = () => {
                 </h3>
 
                 {/* 3-TAB SWITCHER */}
-                <div className="flex items-center gap-1.5 mt-5 border-b border-slate-100 w-full pb-2.5 overflow-x-auto">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mt-5 border-b border-slate-100 w-full pb-2.5 overflow-x-auto">
                   {[
                     { id: "details", label: "Overview" },
                     { id: "nutrition", label: "Nutrition (100g)" },
@@ -545,7 +549,7 @@ const ProductClient = () => {
                         {item.description}
                       </p>
 
-                      <div className="grid grid-cols-3 gap-2 mt-4">
+                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
                         {item.highlights.map((hl, i) => (
                           <div
                             key={i}
@@ -610,7 +614,7 @@ const ProductClient = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                     {item.quickQuantities.map((quantity, i) => {
                       const isSelected =
                         selectedQuantity.quantity === quantity.quantity;
@@ -622,7 +626,7 @@ const ProductClient = () => {
                           onClick={() =>
                             handleQuantitySelect(item.id, quantity)
                           }
-                          className={`relative rounded-2xl border px-3 py-3.5 text-center transition-all duration-200 cursor-pointer ${
+                          className={`relative rounded-xl sm:rounded-2xl border px-1.5 sm:px-3 py-3 sm:py-3.5 text-center transition-all duration-200 cursor-pointer ${
                             isSelected
                               ? `bg-[#1D3C6A] border-[#1D3C6A] text-white -translate-y-0.5`
                               : "bg-[#FAF6EE]/80 border-amber-900/10 text-[#1D3C6A] hover:bg-amber-50/80 hover:border-amber-300"

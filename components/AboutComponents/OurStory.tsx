@@ -18,9 +18,9 @@ function OurStory() {
               Our Story
             </p>
 
-            <h2 className="text-4xl sm:text-6xl leading-[1.12] tracking-tight font-semibold mt-5">
+            <h2 className="text-2xl sm:text-6xl leading-[1.12] tracking-tight font-semibold mt-5">
               ஒரு சிறிய
-              <br />
+              
               தொடக்கம்.
               <br />
               <span className="text-[#76917B] italic font-normal">

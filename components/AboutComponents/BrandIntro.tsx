@@ -12,7 +12,7 @@ function BrandIntro() {
                 Who We Are
               </p>
 
-              <h2 className="text-3xl sm:text-5xl leading-tight font-medium mt-5 max-w-2xl">
+              <h2 className="text-2xl sm:text-5xl leading-tight font-medium mt-5 max-w-2xl">
                 சுவையில் பாரம்பரியம்.
                 <br />
                 <span className="text-[#B5CFB9] italic">
@@ -33,11 +33,12 @@ function BrandIntro() {
 
           </div>
 
-          <div className="grid grid-cols-3 gap-5 sm:gap-10 mt-16 pt-10 border-t border-white/15">
+          <div className="grid lg:grid-cols-4 grid-cols-2 gap-5 sm:gap-10 mt-16 pt-5 border-t border-white/15">
 
             {[
               ["100%", "தரத்தின் மீது கவனம்"],
               ["தினசரி", "புதிய தயாரிப்புகள்"],
+               ["இயற்கை", "சுவையும் தரமும்"],
               ["தமிழகம்", "எங்கள் விநியோக இலக்கு"],
             ].map(([number, label]) => (
               <div key={label}>

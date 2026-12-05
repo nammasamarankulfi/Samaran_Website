@@ -1,7 +1,17 @@
+
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
+import {
+  User,
+  Phone,
+  Mail,
+  MessageSquare,
+  Send,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 const ContactForm = () => {
   const [name, setName] = useState("");
@@ -10,6 +20,8 @@ const ContactForm = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
+
   const [errors, setErrors] = useState({
     name: "",
     phone: "",
@@ -18,11 +30,17 @@ const ContactForm = () => {
   });
 
   const validateForm = () => {
-    const newErrors = { name: "", phone: "", email: "", message: "" };
+    const newErrors = {
+      name: "",
+      phone: "",
+      email: "",
+      message: "",
+    };
+
     let isValid = true;
 
     if (!name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = "Please enter your name";
       isValid = false;
     } else if (name.trim().length < 3) {
       newErrors.name = "Name must be at least 3 characters";
@@ -30,15 +48,15 @@ const ContactForm = () => {
     }
 
     if (!phone.trim()) {
-      newErrors.phone = "Phone number is required";
+      newErrors.phone = "Please enter your phone number";
       isValid = false;
     } else if (!/^\d{10}$/.test(phone)) {
-      newErrors.phone = "Phone number must be 10 digits";
+      newErrors.phone = "Enter a valid 10-digit number";
       isValid = false;
     }
 
     if (!email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = "Please enter your email";
       isValid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Enter a valid email address";
@@ -46,7 +64,7 @@ const ContactForm = () => {
     }
 
     if (!message.trim()) {
-      newErrors.message = "Message is required";
+      newErrors.message = "Please enter your message";
       isValid = false;
     } else if (message.trim().length < 10) {
       newErrors.message = "Message must be at least 10 characters";
@@ -59,139 +77,242 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (!validateForm()) return;
 
     setLoading(true);
     setResult("");
 
-    const formData = new FormData();
-    const WEBFROM_KEY = process.env.NEXT_PUBLIC_WEBFROM_ACCESS_KEY;
-
-    if (!WEBFROM_KEY) {
-      throw new Error("Web3Forms KEY is missing");
-    }
-    formData.append("access_key", WEBFROM_KEY);
-    formData.append("name", name);
-    formData.append("phone", phone);
-    formData.append("email", email);
-    formData.append("message", message);
-
     try {
-      const WEBFROM_URL = process.env.NEXT_PUBLIC_WEBFROM_URL;
+      const formData = new FormData();
 
-      if (!WEBFROM_URL) {
-        throw new Error("Web3Forms URL is missing");
+      const WEBFORM_KEY = process.env.NEXT_PUBLIC_WEBFROM_ACCESS_KEY;
+      const WEBFORM_URL = process.env.NEXT_PUBLIC_WEBFROM_URL;
+
+      if (!WEBFORM_KEY || !WEBFORM_URL) {
+        throw new Error("Web3Forms configuration is missing");
       }
 
-      const res = await fetch(WEBFROM_URL, {
+      formData.append("access_key", WEBFORM_KEY);
+      formData.append("name", name.trim());
+      formData.append("phone", phone);
+      formData.append("email", email.trim());
+      formData.append("message", message.trim());
+
+      const res = await fetch(WEBFORM_URL, {
         method: "POST",
         body: formData,
       });
+
       const data = await res.json();
 
-      if (data.success) {
-        setResult("✅ Message sent successfully!");
-        setName("");
-        setPhone("");
-        setEmail("");
-        setMessage("");
-        setErrors({ name: "", phone: "", email: "", message: "" });
-        setTimeout(() => setResult(""), 5000);
-      } else {
-        setResult("❌ Something went wrong!");
+      if (!res.ok || !data.success) {
+        throw new Error("Message sending failed");
       }
+
+      setIsSuccess(true);
+      setResult("Your message has been sent successfully!");
+
+      setName("");
+      setPhone("");
+      setEmail("");
+      setMessage("");
+
+      setErrors({
+        name: "",
+        phone: "",
+        email: "",
+        message: "",
+      });
     } catch {
-      setResult("❌ Error sending message!");
+      setIsSuccess(false);
+      setResult("Unable to send your message. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  const fields = [
+    {
+      label: "Full Name",
+      placeholder: "Enter your full name",
+      value: name,
+      setter: setName,
+      icon: User,
+      type: "text",
+      error: errors.name,
+    },
+    {
+      label: "Phone Number",
+      placeholder: "Enter 10-digit mobile number",
+      value: phone,
+      setter: setPhone,
+      icon: Phone,
+      type: "tel",
+      error: errors.phone,
+    },
+    {
+      label: "Email Address",
+      placeholder: "Enter your email address",
+      value: email,
+      setter: setEmail,
+      icon: Mail,
+      type: "email",
+      error: errors.email,
+    },
+  ];
+
   const inputClass =
-    "w-full bg-white text-gray-800 border-b border-gray-300 focus:border-green-600 outline-none px-3 py-2.5 rounded-t-sm transition-colors font-[inherit]";
-  const labelClass = "block text-sm text-white/80 mb-1 text-left";
-  const errorClass = "text-red-500 text-xs mt-1 text-left";
+    "w-full rounded-xl border border-gray-200 bg-[#f8faf7] py-3.5 pl-11 pr-4 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-green-300 focus:border-green-600 focus:bg-white focus:ring-4 focus:ring-green-600/10";
 
   return (
-    <motion.form
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
+    <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 bg-black/70 p-6 rounded-lg shadow-2xl shadow-green-900/40"
+      noValidate
+       className="w-full space-y-5 text-left rounded-[24px] border border-green-100 bg-white p-5 shadow-[0_15px_45px_rgba(30,70,40,0.10)] sm:p-7 md:p-8"
       style={{ fontFamily: "var(--font-inter)" }}
     >
-      {/* Name */}
+      {/* INPUT FIELDS */}
+      {fields.map((field) => {
+        const Icon = field.icon;
+
+        return (
+          <div key={field.label}>
+            <label className="mb-2 block text-sm font-semibold text-[#294532]">
+              {field.label}
+              <span className="ml-1 text-red-500">*</span>
+            </label>
+
+            <div className="relative">
+              <Icon
+                size={18}
+                className={`absolute left-4 top-1/2 -translate-y-1/2 transition-colors ${
+                  field.error ? "text-red-400" : "text-green-700/60"
+                }`}
+              />
+
+              <input
+                type={field.type}
+                value={field.value}
+                onChange={(e) => {
+                  const value =
+                    field.type === "tel"
+                      ? e.target.value.replace(/\D/g, "").slice(0, 10)
+                      : e.target.value;
+
+                  field.setter(value);
+                  setErrors((prev) => ({
+                    ...prev,
+                    [field.label === "Full Name"
+                      ? "name"
+                      : field.label === "Phone Number"
+                        ? "phone"
+                        : "email"]: "",
+                  }));
+                }}
+                placeholder={field.placeholder}
+                inputMode={field.type === "tel" ? "numeric" : undefined}
+                autoComplete={
+                  field.type === "tel"
+                    ? "tel"
+                    : field.type === "email"
+                      ? "email"
+                      : "name"
+                }
+                className={`${inputClass} ${
+                  field.error ? "border-red-400 focus:border-red-500" : ""
+                }`}
+              />
+            </div>
+
+            {field.error && (
+              <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+                <AlertCircle size={13} />
+                {field.error}
+              </p>
+            )}
+          </div>
+        );
+      })}
+
+      {/* MESSAGE */}
       <div>
-        <label className={labelClass}>Enter Your Name</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Your full name"
-          className={inputClass}
-        />
-        {errors.name && <p className={errorClass}>{errors.name}</p>}
+        <label className="mb-2 block text-sm font-semibold text-[#294532]">
+          Your Message
+          <span className="ml-1 text-red-500">*</span>
+        </label>
+
+        <div className="relative">
+          <MessageSquare
+            size={18}
+            className="absolute left-4 top-4 text-green-700/60"
+          />
+
+          <textarea
+            rows={4}
+            value={message}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              setErrors((prev) => ({ ...prev, message: "" }));
+            }}
+            placeholder="Tell us about your enquiry, product requirements or business opportunity..."
+            className={`${inputClass} min-h-[125px] resize-none py-3.5 ${
+              errors.message ? "border-red-400" : ""
+            }`}
+          />
+        </div>
+
+        {errors.message && (
+          <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+            <AlertCircle size={13} />
+            {errors.message}
+          </p>
+        )}
       </div>
 
-      {/* Phone */}
-      <div>
-        <label className={labelClass}>Enter Your Phone Number</label>
-        <input
-          type="tel"
-          value={phone}
-          onChange={(e) => {
-            const v = e.target.value.replace(/\D/g, "");
-            if (v.length <= 10) setPhone(v);
-          }}
-          placeholder="10-digit mobile"
-          inputMode="numeric"
-          maxLength={10}
-          className={inputClass}
-        />
-        {errors.phone && <p className={errorClass}>{errors.phone}</p>}
-      </div>
-
-      {/* Email */}
-      <div>
-        <label className={labelClass}>Enter Your Email</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          className={inputClass}
-        />
-        {errors.email && <p className={errorClass}>{errors.email}</p>}
-      </div>
-
-      {/* Message */}
-      <div>
-        <label className={labelClass}>Type Your Message here</label>
-        <textarea
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Your message..."
-          className={`${inputClass} resize-none`}
-        />
-        {errors.message && <p className={errorClass}>{errors.message}</p>}
-      </div>
-
-      {/* Submit */}
+      {/* SUBMIT BUTTON */}
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-green-600 hover:bg-[#006400] active:bg-[#004d00] disabled:bg-gray-500 text-white py-3 rounded font-semibold transition-colors cursor-pointer"
+        className="group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#276b39] to-[#438e4b] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-green-800/20 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#1c542c] hover:to-[#34783c] hover:shadow-xl active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {loading ? "Sending..." : "Submit"}
+        {loading ? (
+          <>
+            <Loader2 size={19} className="animate-spin" />
+            Sending Your Message...
+          </>
+        ) : (
+          <>
+            Send Message
+            <Send
+              size={18}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </>
+        )}
       </button>
 
+      {/* RESULT MESSAGE */}
       {result && (
-        <p className="text-white text-center mt-3 font-semibold">{result}</p>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
+            isSuccess
+              ? "border-green-200 bg-green-50 text-green-800"
+              : "border-red-200 bg-red-50 text-red-700"
+          }`}
+        >
+          {isSuccess ? (
+            <CheckCircle2 size={20} className="shrink-0" />
+          ) : (
+            <AlertCircle size={20} className="shrink-0" />
+          )}
+
+          <p>{result}</p>
+        </div>
       )}
-    </motion.form>
+    </form>
   );
 };
 

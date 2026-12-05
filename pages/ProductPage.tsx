@@ -212,7 +212,7 @@ const ProductClient = () => {
         <div className="grid lg:grid-cols-12 gap-5">
           {/* MAIN BANNER (8 COLS) */}
           <motion.div
-            className="lg:col-span-9  h-[280px] sm:h-[400px] lg:h-[460px] relative rounded-[2.25rem] overflow-hidden shadow-[0_25px_70px_rgba(29,60,106,0.14)] ring-1 ring-[#1D3C6A]/10"
+            className="lg:col-span-9 h-[200px] sm:h-[400px] lg:h-[460px] relative rounded-[2.25rem] overflow-hidden shadow-[0_25px_70px_rgba(29,60,106,0.14)] ring-1 ring-[#1D3C6A]/10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
@@ -473,11 +473,11 @@ const ProductClient = () => {
                       />
 
                       {/* TOP BADGE */}
-                      <div className="absolute top-4 left-4">
+                      <div className="absolute top-4 left-4 hidden md:block">
                         <span
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-md bg-white/95 border shadow-sm ${item.theme.pillText} ${item.theme.pillBorder}`}
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                          <span className="w-1.5  h-1.5 rounded-full bg-current" />
                           {item.badge}
                         </span>
                       </div>

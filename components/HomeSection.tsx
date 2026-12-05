@@ -69,17 +69,11 @@ const HomeSection = () => {
             consistency.
           </h2>
 
-          <div className="flex gap-4">
+          <div className="flex gap-4 flex-wrap">
             <Link
               href="/products"
-              className="
-    inline-flex items-center
-    bg-white text-green-700
-    px-6 py-3 rounded-full
-    font-medium shadow
-    transition-transform duration-300
-    hover:scale-105 active:scale-95
-  "
+              className="bg-white text-green-700 px-6 py-3 rounded-full font-medium shadow cursor-pointer transition-transform duration-300
+    hover:scale-105 active:scale-95"
             >
               View Products
             </Link>
@@ -89,7 +83,7 @@ const HomeSection = () => {
               className="
     inline-flex items-center
     bg-transparent border border-white text-white
-    px-6 py-3 rounded-full
+   lg:px-6 px-4 py-3 rounded-full
     font-medium shadow
     transition-transform duration-300
     hover:scale-105 active:scale-95
@@ -102,7 +96,7 @@ const HomeSection = () => {
 
         <aside className="relative flex flex-col items-center md:items-end mb-50">
           <motion.blockquote
-            className="text-xl sm:text-2xl font-serif text-right max-w-xs relative -bottom-55 lg:left-30 left-0 lg:bottom-1 md:max-w-md"
+            className="text-xl sm:text-2xl font-serif text-right max-w-xs relative -bottom-53 lg:left-30 left-0 lg:bottom-1 md:max-w-md"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: "some" }}

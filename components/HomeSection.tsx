@@ -35,7 +35,7 @@ const HomeSection = () => {
         alt="Samaran Products"
         fill
         priority
-        sizes="50vw"
+        sizes="80vw"
         className="block md:hidden object-cover object-center"
       />
 
@@ -84,14 +84,14 @@ const HomeSection = () => {
           <div className="flex gap-4 flex-wrap items-center ">
             <Link
               href="/samaran-dairy-products"
-              className="bg-white text-green-700 px-6 py-3 rounded-full font-medium shadow transition-transform duration-300 hover:scale-105 active:scale-95"
+              className="bg-white text-green-700 lg:px-6 px-4 py-3 rounded-full font-medium shadow transition-transform duration-300 hover:scale-105 active:scale-95"
             >
               View Products
             </Link>
 
             <Link
               href="/contact"
-              className="inline-flex items-center bg-transparent border border-white text-white px-6 py-3 rounded-full font-medium shadow transition-transform duration-300 hover:scale-105 active:scale-95"
+              className="inline-flex items-center bg-transparent border border-white text-white lg:px-6 px-4 py-3 rounded-full font-medium shadow transition-transform duration-300 hover:scale-105 active:scale-95"
             >
               Enquire Now
             </Link>

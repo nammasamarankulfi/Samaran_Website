@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "motion/react";
@@ -27,7 +26,6 @@ const HomeSection = () => {
         fill
         priority
         sizes="80vw"
-       
         className="hidden md:block object-cover object-center "
       />
 
@@ -46,7 +44,6 @@ const HomeSection = () => {
 
       {/* Content */}
       <main className="relative z-10 max-w-7xl mx-auto min-h-[650px] lg:min-h-[700px] px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-
         {/* Left Content */}
         <motion.div
           className="text-left md:pl-4"
@@ -65,9 +62,7 @@ const HomeSection = () => {
             <br />
             Real Taste.
             <br />
-            <span className="block">
-              Fresh &amp; Trusted Products
-            </span>
+            <span className="block">Fresh &amp; Trusted Products</span>
           </h1>
 
           <h2
@@ -78,11 +73,11 @@ const HomeSection = () => {
               textShadow: "3px 3px 8px rgba(0,0,0,0.6)",
             }}
           >
-            Freshly crafted kulfi, paneer, and other milk products made
-            with 100% pure milk by Samaran.
+            Freshly crafted kulfi, paneer, and other milk products made with
+            100% pure milk by Samaran.
             <br />
-            Bringing traditional dairy goodness with modern hygiene
-            and consistency.
+            Bringing traditional dairy goodness with modern hygiene and
+            consistency.
           </h2>
 
           {/* Buttons */}

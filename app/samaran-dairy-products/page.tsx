@@ -2,31 +2,36 @@
 import ProductClient from "@/pages/ProductPage";
 import type { Metadata } from "next";
 
+const BASE_URL = "https://samaranfoods.com";
+const PAGE_URL = `${BASE_URL}/samaran-dairy-products`;
+const BANNER = `${BASE_URL}/banner/samaran_banner.webp`;
 
 export const metadata: Metadata = {
   title:
-    "Samaran Products | Kulfi & Paneer – Pure Dairy Products in Ilayangudi",
+    "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
 
   description:
-    "Samaran Foods Ilayangudi offers pure and hygienic dairy products including traditional kulfi and fresh paneer. Made from real milk with authentic taste and trusted quality.",
+    "Explore Samaran Foods dairy products including traditional kulfi, fresh paneer and pure honey. Quality products with authentic taste in Ilayangudi.",
 
   keywords: [
+    "samaran foods",
+    "samaran dairy products",
     "dairy products",
     "kulfi",
-    "paneer",
-    "ghee",
-    "curd",
-    "milk products",
-    "best milk company",
-    "ilayangudi",
-    "samaran foods",
     "samaran kulfi",
+    "fresh paneer",
     "samaran paneer",
+    "pure honey",
+    "samaran honey",
+    "milk products",
     "dairy products in ilayangudi",
+    "kulfi in ilayangudi",
+    "paneer in ilayangudi",
+    "honey in ilayangudi",
   ],
 
   alternates: {
-    canonical: "/samaran-dairy-products",
+    canonical: PAGE_URL,
   },
 
   robots: {
@@ -35,28 +40,29 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Samaran Foods Products – Pure Dairy Products",
+    title: "Samaran Foods | Kulfi, Paneer & Honey",
     description:
-      "Traditional kulfi and fresh paneer made with pure milk and modern hygiene at Samaran Foods, Ilayangudi.",
-    url: "/dairy-products",
+      "Discover traditional kulfi, fresh paneer and pure honey from Samaran Foods, Ilayangudi.",
+    url: PAGE_URL,
     siteName: "Samaran Foods",
     images: [
       {
-        url: "/banner/samaran_banner.webp",
+        url: BANNER,
         width: 1200,
         height: 630,
-        alt: "Samaran Foods Product Banner",
+        alt: "Samaran Foods Kulfi, Paneer and Honey Products",
       },
     ],
+    locale: "en_IN",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Samaran Foods Products – Pure Dairy Products",
+    title: "Samaran Foods | Kulfi, Paneer & Honey",
     description:
-      "Traditional kulfi and fresh paneer made with pure milk and modern hygiene at Samaran Foods, Ilayangudi.",
-    images: ["/banner/samaran_banner.webp"],
+      "Traditional kulfi, fresh paneer and pure honey from Samaran Foods.",
+    images: [BANNER],
     site: "@NKulfi4677",
   },
 };
@@ -65,54 +71,72 @@ export const metadata: Metadata = {
 const collectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Samaran Foods Products",
-  url: "/samaran-dairy-products",
+  name: "Samaran Foods Dairy Products",
+  url: PAGE_URL,
+  description:
+    "Explore Samaran Foods products including traditional kulfi, fresh paneer and pure honey.",
+  image: BANNER,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Samaran Kulfi",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Samaran Paneer",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Samaran Honey",
+      },
+    ],
+  },
 };
 
-// Kulfi Schema
-const kulfiSchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Samaran Kulfi",
-  image: "https://samaranfoods.com/banner/samaran_banner.webp",
-  description: "Traditional fresh kulfi made from pure milk.",
-  brand: {
-    "@type": "Brand",
-    name: "Samaran Foods",
+// Individual Product Schemas
+const products = [
+  {
+    "@type": "Product",
+    name: "Samaran Kulfi",
+    image: BANNER,
+    description: "Traditional kulfi made from milk with authentic taste.",
+    brand: {
+      "@type": "Brand",
+      name: "Samaran Foods",
+    },
   },
-  offers: {
-    "@type": "Offer",
-    url: "/samaran-dairy-products",
-    priceCurrency: "INR",
-    price: "60",
-    availability: "https://schema.org/InStock",
+  {
+    "@type": "Product",
+    name: "Samaran Paneer",
+    image: BANNER,
+    description: "Fresh and hygienically prepared paneer made from milk.",
+    brand: {
+      "@type": "Brand",
+      name: "Samaran Foods",
+    },
   },
-};
+  {
+    "@type": "Product",
+    name: "Samaran Honey",
+    image: BANNER,
+    description: "Pure honey from Samaran Foods.",
+    brand: {
+      "@type": "Brand",
+      name: "Samaran Foods",
+    },
+  },
+];
 
-// Paneer Schema
-const paneerSchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Samaran Paneer",
-  image: "https://samaranfoods.com/banner/samaran_banner.webp",
-  description: "Hygienic fresh paneer made from pure milk.",
-  brand: {
-    "@type": "Brand",
-    name: "Samaran Foods",
-  },
-  offers: {
-    "@type": "Offer",
-    url: "/samaran-dairy-products",
-    priceCurrency: "INR",
-    price: "100",
-    availability: "https://schema.org/InStock",
-  },
-};
 export const instant = false;
+
 export default function ProductPage() {
   return (
     <>
-      {/* Collection Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -120,19 +144,13 @@ export default function ProductPage() {
         }}
       />
 
-      {/* Kulfi Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(kulfiSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-
-      {/* Paneer Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(paneerSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": products,
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

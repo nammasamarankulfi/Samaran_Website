@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://samaranfoods.com/contact",
+    canonical: "/contact",
   },
 
   robots: {
@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     title: "Contact Samaran Foods – Trusted Dairy Brand",
     description:
       "Reach out to Samaran Foods for fresh and hygienic dairy products in Ilayangudi, Tamil Nadu. Call or email for more information.",
-    url: "https://samaranfoods.com/contact",
+    url: "/contact",
     siteName: "Samaran Foods",
     images: [
       {
-        url: "https://samaranfoods.com/samaranLogo.webp",
+        url: "/samaranLogo.webp",
         alt: "Samaran Foods Logo",
       },
     ],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Contact Samaran Foods – Trusted Dairy Brand",
     description:
       "Reach out to Samaran Foods for fresh and hygienic dairy products in Ilayangudi, Tamil Nadu. Call or email for more information.",
-    images: ["https://samaranfoods.com/samaranLogo.webp"],
+    images: ["/samaranLogo.webp"],
     site: "@NKulfi4677",
   },
 };
@@ -59,10 +59,10 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Samaran Foods",
-  image: "https://samaranfoods.com/samaranLogo.webp",
+  image: "/samaranLogo.webp",
   telephone: "+91-9629340194",
   email: "nammasamarankulfi@gmail.com",
-  url: "https://samaranfoods.com/contact",
+  url: "/contact",
 
   address: {
     "@type": "PostalAddress",

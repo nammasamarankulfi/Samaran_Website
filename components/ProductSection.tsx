@@ -95,7 +95,7 @@ const ProductSection = () => {
                 </p>
 
                 <Link
-                  href="/products"
+                  href="/samaran-dairy-products"
                   className="mt-1 block w-full font-oswald bg-[#166534] hover:bg-[#14532d] transition-colors text-white text-center py-3 rounded-xl "
                  
                 >

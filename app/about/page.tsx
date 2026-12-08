@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://samaranfoods.com/about",
+    canonical: "/about",
   },
 
   robots: {
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     title: "About us - Samaran Foods | Trusted Dairy Brand",
     description:
       "100% pure and fresh dairy products made with real taste and trusted quality.",
-    url: "https://samaranfoods.com/about",
+    url: "/about",
     siteName: "Samaran Foods",
     images: [
       {
-        url: "https://samaranfoods.com/samaranLogo.webp",
+        url: "/owner_img.webp",
         width: 1200,
         height: 630,
-        alt: "Samaran Foods Logo",
+        alt: "Samaran Foods Owner",
       },
     ],
     locale: "en_IN",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: "About Us - Samaran Pure Dairy | Fresh Milk Products",
     description:
       "100% pure and fresh dairy products made with real taste and trusted quality.",
-    images: ["https://samaranfoods.com/samaranLogo.webp"],
+    images: ["/owner_img.webp"],
     site: "@NKulfi4677",
   },
 };

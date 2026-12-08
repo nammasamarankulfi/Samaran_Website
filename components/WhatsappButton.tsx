@@ -4,8 +4,8 @@ import whatsapp from "../public/whatsappLogo.webp";
 import Image from "next/image";
 
 const WhatsappButton = ({
-  phone = "919626605761",
-  message = "Vanakkam! I would like to know more about your Products.",
+  phone = "919629340194",
+  message = "சமரன் நிறுவனத்தின் தயாரிப்புகள் குறித்து மேலும் விவரங்கள் மற்றும் விலைப்பட்டியலை அறிந்துகொள்ள விரும்புகிறேன் .",
   position = "bottom-right",
 }: {
   phone?: string;

@@ -33,7 +33,7 @@ function AboutProducts() {
             </div>
 
             <button
-              onClick={() => router.push("/products")}
+              onClick={() => router.push("/samaran-dairy-products")}
               className="flex items-center gap-3 text-sm font-semibold text-[#1B4332] group"
             >
               அனைத்தையும் பார்க்க
@@ -51,7 +51,7 @@ function AboutProducts() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: index * 0.12 }}
                 viewport={{ once: true }}
-                onClick={() => router.push("/products")}
+                onClick={() => router.push("/samaran-dairy-products")}
                 className="group cursor-pointer"
               >
 

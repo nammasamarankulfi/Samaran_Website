@@ -146,11 +146,17 @@ const CartPage = () => {
   };
 
   // CHANGE NUMBER OF PRODUCTS
-  const handleCountChange = (productId: number, quality:string, count: number , ) => {
+  const handleCountChange = (
+    productId: number,
+    quality: string,
+    count: number,
+  ) => {
     if (count < 1) return;
 
     const updatedCart = cartItems.map((item) =>
-      item.productId === productId && item.quantity.quantity === quality ? { ...item, count } : item,
+      item.productId === productId && item.quantity.quantity === quality
+        ? { ...item, count }
+        : item,
     );
 
     saveCart(updatedCart);
@@ -243,9 +249,8 @@ const CartPage = () => {
       `💰 *Order Total:* ${formatPrice(cartTotal)}\n` +
       `🚚 *Delivery Charges:* Applicable as per location\n` +
       `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
-      `Hello Samaran Products Team,\n` +
-      `I would like to place an order for the items listed above. Kindly confirm product availability, delivery charges, and payment details.\n\n` +
-      `Thank you!`;
+      `சமரன் தயாரிப்புகள் குழுவினருக்கு,\n\n` +
+      `மேலே குறிப்பிடப்பட்டுள்ள தயாரிப்புகளை ஆர்டர் செய்ய விரும்புகிறேன். தயவுசெய்து தயாரிப்புகளின் இருப்பு நிலை, டெலிவரி கட்டணம் மற்றும் கட்டண விவரங்களை உறுதிப்படுத்தி தெரிவிக்கவும்.`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       message,
@@ -303,7 +308,7 @@ const CartPage = () => {
             </p>
 
             <Link
-              href="/products"
+              href="/samaran-dairy-products"
               className="inline-block mt-7 bg-emerald-700 text-white px-7 py-3 rounded-xl font-semibold hover:bg-emerald-800 transition"
             >
               Continue Shopping
@@ -541,7 +546,7 @@ const CartPage = () => {
             <p className="text-xs text-emerald-700 font-semibold tracking-wider uppercase">
               Samaran Products
             </p>
-            <h2 className="text-2xl font-bold text-[#1D3C6A] mt-1 font-berkshire"> 
+            <h2 className="text-2xl font-bold text-[#1D3C6A] mt-1 font-berkshire">
               Delivery Details
             </h2>
             <p className="text-sm text-slate-500 mt-1">

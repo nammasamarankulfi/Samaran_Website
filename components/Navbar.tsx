@@ -42,7 +42,7 @@ const Navbar = () => {
   const links = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
-    { name: "Products", path: "/products" },
+    { name: "Products", path: "/samaran-dairy-products" },
     { name: "Contact Us", path: "/contact" },
   ];
 

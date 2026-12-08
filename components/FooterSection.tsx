@@ -16,7 +16,7 @@ function FooterSection() {
       links: [
         { label: "Home", path: "/" },
         { label: "About us", path: "/about" },
-        { label: "Products", path: "/products" },
+        { label: "Products", path: "/samaran-dairy-products" },
         { label: "Contact us", path: "/contact" },
       ],
     },
@@ -41,6 +41,7 @@ function FooterSection() {
     {
       icon: <MapPin size={18} className="text-[#f9fbfd] shrink-0" />,
       text: "Samaran Food Industries, Ilayangudi, Sivaganga District Tamilnadu - 630702",
+      href:"https://maps.app.goo.gl/KfG9ewvafMC2mWt76"
     },
   ];
 
@@ -174,22 +175,15 @@ function FooterSection() {
                 >
                   {item.icon}
 
-                  {item.href ? (
+                  {item.href && (
                     <a
                       href={item.href}
-                      className="transition-colors text-white text-sm break-all"
+                      className="transition-colors text-white text-sm "
                       style={{ fontFamily: "var(--font-poppins)" }}
                     >
                       {item.text}
                     </a>
-                  ) : (
-                    <span
-                      className="text-white text-sm"
-                      style={{ fontFamily: "var(--font-poppins)" }}
-                    >
-                      {item.text}
-                    </span>
-                  )}
+                  ) }
                 </li>
               ))}
 
@@ -215,6 +209,7 @@ function FooterSection() {
           href="https://spicycodez.netlify.app/"
           target="_blank"
           rel="noopener noreferrer"
+          
         >
           <p
             className="text-center mt-4 text-sm"

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://samaranfoods.com/products",
+    canonical: "/samaran-dairy-products",
   },
 
   robots: {
@@ -38,11 +38,11 @@ export const metadata: Metadata = {
     title: "Samaran Foods Products – Pure Dairy Products",
     description:
       "Traditional kulfi and fresh paneer made with pure milk and modern hygiene at Samaran Foods, Ilayangudi.",
-    url: "https://samaranfoods.com/products",
+    url: "/dairy-products",
     siteName: "Samaran Foods",
     images: [
       {
-        url: "https://samaranfoods.com/samaran_banner.webp",
+        url: "/banner/samaran_banner.webp",
         width: 1200,
         height: 630,
         alt: "Samaran Foods Product Banner",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: "Samaran Foods Products – Pure Dairy Products",
     description:
       "Traditional kulfi and fresh paneer made with pure milk and modern hygiene at Samaran Foods, Ilayangudi.",
-    images: ["https://samaranfoods.com/samaran_banner.webp"],
+    images: ["/banner/samaran_banner.webp"],
     site: "@NKulfi4677",
   },
 };
@@ -66,7 +66,7 @@ const collectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Samaran Foods Products",
-  url: "https://samaranfoods.com/products",
+  url: "/samaran-dairy-products",
 };
 
 // Kulfi Schema
@@ -74,7 +74,7 @@ const kulfiSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Samaran Kulfi",
-  image: "https://samaranfoods.com/samaran_banner.webp",
+  image: "https://samaranfoods.com/banner/samaran_banner.webp",
   description: "Traditional fresh kulfi made from pure milk.",
   brand: {
     "@type": "Brand",
@@ -82,7 +82,7 @@ const kulfiSchema = {
   },
   offers: {
     "@type": "Offer",
-    url: "https://samaranfoods.com/products",
+    url: "/samaran-dairy-products",
     priceCurrency: "INR",
     price: "60",
     availability: "https://schema.org/InStock",
@@ -94,7 +94,7 @@ const paneerSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Samaran Paneer",
-  image: "https://samaranfoods.com/samaran_banner.webp",
+  image: "https://samaranfoods.com/banner/samaran_banner.webp",
   description: "Hygienic fresh paneer made from pure milk.",
   brand: {
     "@type": "Brand",
@@ -102,7 +102,7 @@ const paneerSchema = {
   },
   offers: {
     "@type": "Offer",
-    url: "https://samaranfoods.com/products",
+    url: "/samaran-dairy-products",
     priceCurrency: "INR",
     price: "100",
     availability: "https://schema.org/InStock",

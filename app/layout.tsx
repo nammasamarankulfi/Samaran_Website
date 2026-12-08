@@ -13,9 +13,6 @@ import WhatsappButton from "@/components/WhatsappButton";
 import FooterSection from "@/components/FooterSection";
 import LenisProvider from "@/components/LenisProvider";
 
-
-
-
 const berkshire = Berkshire_Swash({
   weight: "400",
   subsets: ["latin"],
@@ -51,14 +48,72 @@ const inter = Inter({
   display: "swap",
 });
 
+// export const metadata: Metadata = {
+//   title: {
+//     default: "Samaran Foods – Pure Dairy Products in Ilayangudi",
+//     template: "%s | Samaran Foods",
+//   },
+//   description:
+//     "Samaran Foods offers pure and fresh kulfi, paneer, and honey, crafted with authentic taste and trusted quality in Ilayangudi, Tamil Nadu.",
+//   metadataBase: new URL("https://samaranfoods.com"),
+// };
+
 export const metadata: Metadata = {
   title: {
-    default: "Samaran Foods – Pure Dairy Products in Ilayangudi",
+    default: "Samaran Foods - Pure Dairy Product in Ilayangudi",
     template: "%s | Samaran Foods",
   },
   description:
-    "Samaran Foods offers 100% pure and fresh dairy products including traditional kulfi, soft paneer, and honey. Made with authentic taste and trusted quality in Ilayangudi, Tamil Nadu.",
+    "Samaran Foods offers pure and fresh kulfi, paneer, and honey, crafted with authentic taste and trusted quality in Ilayangudi, Tamil Nadu.",
   metadataBase: new URL("https://samaranfoods.com"),
+  keywords: [
+    "samaran foods",
+    "traditional kulfi",
+    "fresh kulfi",
+    "fresh paneer",
+    "pure honey",
+    "raw honey",
+    "frozen items near me",
+    "dairy products in sivaganga",
+    "dairy products in ilayangudi",
+    "dairy products",
+    "dairy products in tamil nadu",
+    "milk products in tamil nadu",
+  ],
+  robots:{
+    index:true,
+    follow:true
+  },
+  openGraph:{
+    title:"Samaran Foods - Fresh Dairy Products",
+    description:"Discover fresh Kulfi, Paneer and Honey from Samaran Foods.",
+    url:"https://samaranfoods.com/",
+    siteName:"Samaran Foods",
+    images:[{
+      url:"/banner/samaran_banner.webp",
+      width:1200,
+      height:630,
+      alt:"Samaran Foods Products"
+    }
+  ],
+  locale:"en-IN",
+  alternateLocale:["ta-IN"],
+  type:"website"
+  },
+  twitter:{
+    card:"summary_large_image",
+    title:"Samaran Foods – Fresh Dairy Products",
+    description:"Explore our fresh Kulfi, Paneer and Honey products.",
+    images:["/banner//samaran_banner.webp"]
+  },
+  alternates:{
+    canonical:"/",
+    
+  },
+  icons:{
+    icon:"/favicon.ico",
+    shortcut:"/favicon.ico"
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -69,17 +124,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LenisProvider>
-        {/* NAVBAR */}
-        <Navbar />
+          {/* NAVBAR */}
+          <Navbar />
 
-        {/* PAGE CONTENT */}
-        <main className="min-h-full flex flex-col">
-          <WhatsappButton />
-          
-          {children}
-        </main>
+          {/* PAGE CONTENT */}
+          <main className="min-h-full flex flex-col">
+            <WhatsappButton />
 
-        <FooterSection />
+            {children}
+          </main>
+
+          <FooterSection />
         </LenisProvider>
       </body>
     </html>

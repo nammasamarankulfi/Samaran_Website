@@ -513,7 +513,7 @@ const CartPage = () => {
               </button>
 
               <Link
-                href="/products"
+                href="/samaran-dairy-products"
                 className="block text-center text-sm text-[#1D3C6A] font-semibold mt-5 hover:underline"
               >
                 Continue Shopping

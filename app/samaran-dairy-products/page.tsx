@@ -1,4 +1,3 @@
-
 import ProductClient from "@/pages/ProductPage";
 import type { Metadata } from "next";
 
@@ -7,8 +6,7 @@ const PAGE_URL = `${BASE_URL}/samaran-dairy-products`;
 const BANNER = `${BASE_URL}/banner/samaran_banner.webp`;
 
 export const metadata: Metadata = {
-  title:
-    "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
+  title: "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
 
   description:
     "Explore Samaran Foods dairy products including traditional kulfi, fresh paneer and pure honey. Quality products with authentic taste in Ilayangudi.",
@@ -71,13 +69,20 @@ export const metadata: Metadata = {
 const collectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  "@id": `${PAGE_URL}#webpage`,
   name: "Samaran Foods Dairy Products",
   url: PAGE_URL,
   description:
     "Explore Samaran Foods products including traditional kulfi, fresh paneer and pure honey.",
   image: BANNER,
+  isPartOf: {
+    "@id": "https://samaranfoods.com/#website",
+  },
   mainEntity: {
     "@type": "ItemList",
+    name: "Samaran Foods Products",
+    numberOfItems: 3,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: [
       {
         "@type": "ListItem",
@@ -98,40 +103,6 @@ const collectionSchema = {
   },
 };
 
-// Individual Product Schemas
-const products = [
-  {
-    "@type": "Product",
-    name: "Samaran Kulfi",
-    image: BANNER,
-    description: "Traditional kulfi made from milk with authentic taste.",
-    brand: {
-      "@type": "Brand",
-      name: "Samaran Foods",
-    },
-  },
-  {
-    "@type": "Product",
-    name: "Samaran Paneer",
-    image: BANNER,
-    description: "Fresh and hygienically prepared paneer made from milk.",
-    brand: {
-      "@type": "Brand",
-      name: "Samaran Foods",
-    },
-  },
-  {
-    "@type": "Product",
-    name: "Samaran Honey",
-    image: BANNER,
-    description: "Pure honey from Samaran Foods.",
-    brand: {
-      "@type": "Brand",
-      name: "Samaran Foods",
-    },
-  },
-];
-
 export const instant = false;
 
 export default function ProductPage() {
@@ -141,16 +112,6 @@ export default function ProductPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(collectionSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": products,
-          }).replace(/</g, "\\u003c"),
         }}
       />
 

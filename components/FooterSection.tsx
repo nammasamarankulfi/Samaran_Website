@@ -54,12 +54,12 @@ function FooterSection() {
     {
       image: "/icons/instagram.webp",
       label: "Instagram",
-      href: "https://www.instagram.com/nammasamaranfood?igsh=MWVhb2ozeWJzdTZoYg==",
+      href: "https://www.instagram.com/samaranfoods/",
     },
     {
       image: "/icons/x.webp",
       label: "X",
-      href: "https://x.com/NKulfi4677?t=eE2bZ-qJsMUlDy5g1lim5Q&s=08",
+      href: "https://x.com/NKulfi4677",
     },
   ];
 
@@ -99,7 +99,7 @@ function FooterSection() {
                   key={item.label}
                   href={item.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   aria-label={`Visit Samaran on ${item.label}`}
                 >
                   <Image
@@ -180,6 +180,7 @@ function FooterSection() {
                       href={item.href}
                       className="transition-colors text-white text-sm "
                       style={{ fontFamily: "var(--font-poppins)" }}
+                      rel="nofollow"
                     >
                       {item.text}
                     </a>

@@ -58,14 +58,16 @@ export const metadata: Metadata = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+    "@id": "https://samaranfoods.com/#organization",
   name: "Samaran Foods",
-  image: "/samaranLogo.webp",
+  image: "https://samaranfoods.com/samaranLogo.webp",
+  url: "https://samaranfoods.com/contact",
   telephone: "+91-9629340194",
   email: "nammasamarankulfi@gmail.com",
-  url: "/contact",
-
+  priceRange: "₹40 - ₹780",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Vijayangudi",
     addressLocality: "Ilayangudi",
     addressRegion: "Tamil Nadu",
     postalCode: "630702",
@@ -75,6 +77,7 @@ const localBusinessSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-9629340194",
+     email: "nammasamarankulfi@gmail.com",
     contactType: "customer service",
     areaServed: "IN",
     availableLanguage: ["English", "Tamil"],
@@ -82,7 +85,7 @@ const localBusinessSchema = {
 
   sameAs: [
     "https://www.facebook.com/profile.php?id=61565219919689",
-    "https://www.instagram.com/nammasamaranfood",
+    "https://www.instagram.com/samaranfoods/",
   ],
 
   openingHours: "Mo-Su 09:00-18:00",

@@ -64,18 +64,16 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
+    "@id": "https://samaranfoods.com/about#webpage",
   name: "About Samaran Foods",
   url: "https://samaranfoods.com/about",
   description:
-    "About Samaran Foods dairy brand and its commitment to quality",
+    "Learn about Samaran Foods, our dairy brand and our commitment to quality, authentic taste and fresh products.",
   isPartOf: {
-    "@type": "WebSite",
-    name: "Samaran Foods",
-    url: "https://samaranfoods.com",
+    "@id": "https://samaranfoods.com/#website",
   },
   about: {
-    "@type": "Organization",
-    name: "Samaran Foods",
+       "@id": "https://samaranfoods.com/#organization",
   },
 };
 

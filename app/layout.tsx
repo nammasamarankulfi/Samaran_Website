@@ -114,6 +114,38 @@ export const metadata: Metadata = {
     icon:"/favicon.ico",
     shortcut:"/favicon.ico"
   }
+  
+};
+
+
+const globalSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://samaranfoods.com/#organization",
+      name: "Samaran Foods",
+      url: "https://samaranfoods.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://samaranfoods.com/samaranLogo.webp",
+      },
+      sameAs: [
+        "https://www.facebook.com/profile.php?id=61565219919689",
+        "https://www.instagram.com/samaranfoods/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://samaranfoods.com/#website",
+      name: "Samaran Foods",
+      url: "https://samaranfoods.com/",
+      publisher: {
+        "@id": "https://samaranfoods.com/#organization",
+      },
+      inLanguage: ["en-IN", "ta-IN"],
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -123,6 +155,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${berkshire.variable} ${poppins.variable} ${oswald.variable} ${catamaran.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+      <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(globalSchema).replace(
+        /</g,
+        "\\u003c"
+      ),
+    }}
+  />
+
         <LenisProvider>
           {/* NAVBAR */}
           <Navbar />

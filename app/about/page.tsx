@@ -1,11 +1,10 @@
-
 import AboutPageClient from "@/pages/AboutPage";
 import type { Metadata } from "next";
 
-
 export const metadata: Metadata = {
-  title: "About Us – Samaran Foods | Trusted Dairy Brand",
-
+  title: {
+    absolute: "About Samaran Foods – Our Story & Quality",
+  },
   description:
     "Samaran Foods offers 100% pure and fresh dairy products including kulfi, paneer. Made with traditional taste and modern hygiene to ensure real quality in every bite.",
 
@@ -26,11 +25,6 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "/about",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
   },
 
   openGraph: {
@@ -64,7 +58,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-    "@id": "https://samaranfoods.com/about#webpage",
+  "@id": "https://samaranfoods.com/about#webpage",
   name: "About Samaran Foods",
   url: "https://samaranfoods.com/about",
   description:
@@ -73,7 +67,7 @@ const jsonLd = {
     "@id": "https://samaranfoods.com/#website",
   },
   about: {
-       "@id": "https://samaranfoods.com/#organization",
+    "@id": "https://samaranfoods.com/#organization",
   },
 };
 

@@ -6,8 +6,10 @@ const PAGE_URL = `${BASE_URL}/samaran-dairy-products`;
 const BANNER = `${BASE_URL}/banner/samaran_banner.webp`;
 
 export const metadata: Metadata = {
-  title: "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
-
+  title: {
+    absolute:
+      "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
+  },
   description:
     "Explore Samaran Foods dairy products including traditional kulfi, fresh paneer and pure honey. Quality products with authentic taste in Ilayangudi.",
 
@@ -31,12 +33,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: PAGE_URL,
   },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-
   openGraph: {
     title: "Samaran Foods | Kulfi, Paneer & Honey",
     description:

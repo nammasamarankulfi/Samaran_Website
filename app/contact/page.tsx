@@ -1,10 +1,10 @@
-
 import ContactPageClient from "@/pages/ContactPage";
 import type { Metadata } from "next";
 
-
 export const metadata: Metadata = {
-  title: "Contact Samaran Foods | Dairy Products in Ilayangudi",
+  title: {
+    absolute: "Contact Samaran Foods | Dairy Products in Ilayangudi",
+  },
 
   description:
     "Get in touch with Samaran Foods, Ilayangudi – leading provider of pure dairy products including kulfi, paneer, ghee, and milk. Contact us via phone or email for orders and inquiries.",
@@ -22,11 +22,6 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "/contact",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
   },
 
   openGraph: {
@@ -58,7 +53,7 @@ export const metadata: Metadata = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-    "@id": "https://samaranfoods.com/#organization",
+  "@id": "https://samaranfoods.com/#organization",
   name: "Samaran Foods",
   image: "https://samaranfoods.com/samaranLogo.webp",
   url: "https://samaranfoods.com/contact",
@@ -77,7 +72,7 @@ const localBusinessSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-9629340194",
-     email: "nammasamarankulfi@gmail.com",
+    email: "nammasamarankulfi@gmail.com",
     contactType: "customer service",
     areaServed: "IN",
     availableLanguage: ["English", "Tamil"],
@@ -90,7 +85,7 @@ const localBusinessSchema = {
 
   openingHours: "Mo-Su 09:00-18:00",
 };
-export const instant = false
+export const instant = false;
 
 export default function ContactPage() {
   return (
@@ -98,10 +93,7 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema).replace(
-            /</g,
-            "\\u003c"
-          ),
+          __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
         }}
       />
 

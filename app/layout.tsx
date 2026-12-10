@@ -5,13 +5,13 @@ import {
   Oswald,
   Catamaran,
   Inter,
-  Hind_Madurai,
 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import WhatsappButton from "@/components/WhatsappButton";
 import FooterSection from "@/components/FooterSection";
 import LenisProvider from "@/components/LenisProvider";
+import Script from "next/script";
 
 const berkshire = Berkshire_Swash({
   weight: "400",
@@ -48,16 +48,6 @@ const inter = Inter({
   display: "swap",
 });
 
-// export const metadata: Metadata = {
-//   title: {
-//     default: "Samaran Foods – Pure Dairy Products in Ilayangudi",
-//     template: "%s | Samaran Foods",
-//   },
-//   description:
-//     "Samaran Foods offers pure and fresh kulfi, paneer, and honey, crafted with authentic taste and trusted quality in Ilayangudi, Tamil Nadu.",
-//   metadataBase: new URL("https://samaranfoods.com"),
-// };
-
 export const metadata: Metadata = {
   title: {
     default: "Samaran Foods - Pure Dairy Product in Ilayangudi",
@@ -80,43 +70,16 @@ export const metadata: Metadata = {
     "dairy products in tamil nadu",
     "milk products in tamil nadu",
   ],
-  robots:{
-    index:true,
-    follow:true
+  robots: {
+    index: true,
+    follow: true,
   },
-  openGraph:{
-    title:"Samaran Foods - Fresh Dairy Products",
-    description:"Discover fresh Kulfi, Paneer and Honey from Samaran Foods.",
-    url:"https://samaranfoods.com/",
-    siteName:"Samaran Foods",
-    images:[{
-      url:"/banner/samaran_banner.webp",
-      width:1200,
-      height:630,
-      alt:"Samaran Foods Products"
-    }
-  ],
-  locale:"en-IN",
-  alternateLocale:["ta-IN"],
-  type:"website"
-  },
-  twitter:{
-    card:"summary_large_image",
-    title:"Samaran Foods – Fresh Dairy Products",
-    description:"Explore our fresh Kulfi, Paneer and Honey products.",
-    images:["/banner//samaran_banner.webp"]
-  },
-  alternates:{
-    canonical:"/",
-    
-  },
-  icons:{
-    icon:"/favicon.ico",
-    shortcut:"/favicon.ico"
-  }
-  
-};
 
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
+};
 
 const globalSchema = {
   "@context": "https://schema.org",
@@ -155,15 +118,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${berkshire.variable} ${poppins.variable} ${oswald.variable} ${catamaran.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-      <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify(globalSchema).replace(
-        /</g,
-        "\\u003c"
-      ),
-    }}
-  />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(globalSchema).replace(/</g, "\\u003c"),
+          }}
+        />
 
         <LenisProvider>
           {/* NAVBAR */}
@@ -178,6 +138,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <FooterSection />
         </LenisProvider>
+
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+      `}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

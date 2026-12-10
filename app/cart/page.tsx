@@ -1,9 +1,8 @@
-import CartPage from '@/pages/CartPage'
-import type { Metadata } from 'next';
-
+import CartPage from "@/pages/CartPage";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shopping Cart | Samaran Foods",
+  title: "Shopping Cart",
 
   description: "View your shopping cart at Samaran Foods.",
 
@@ -14,7 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function page() {
-  return (
-    <CartPage/>
-  )
+  return <CartPage />;
 }

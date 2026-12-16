@@ -7,15 +7,15 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Get in touch with Samaran Foods, Ilayangudi – leading provider of pure dairy products including kulfi, paneer, ghee, and milk. Contact us via phone or email for orders and inquiries.",
+    "Contact Samaran Foods in Ilayangudi for pure kulfi, paneer and honey. Call or email us for orders, bulk enquiries and any questions.",
 
   keywords: [
     "Samaran Foods contact",
     "dairy products Ilayangudi",
     "kulfi",
     "paneer",
-    "ghee",
-    "milk",
+    "honey",
+    "best dairy product contact number",
     "Samaran Foods email",
     "Samaran Foods phone number",
   ],

@@ -11,7 +11,7 @@ const Mission = () => {
 
           <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-15">
 
-            <p className="text-xs tracking-[0.25em] uppercase text-[#B2CDB5]">
+            <p className="text-xs tracking-[0.25em] uppercase text-[#B2CDB5]" lang="en">
               What Drives Us
             </p>
 

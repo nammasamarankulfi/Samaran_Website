@@ -13,14 +13,14 @@ const fadeUp = {
 
 const ContactSection = () => {
   return (
-    <section className="w-full min-h-[90vh] bg-[#e9f5e9] relative py-10 ">
+    <section className="w-full min-h-[70vh] bg-[#e9f5e9] relative py-10 ">
       <Image
         src={grassImg}
         width={1000}
         height={1000}
         loading="lazy"
         alt="grass image"
-        className="absolute md:-bottom-50 -bottom-15 left-0 w-full h-auto z-0"
+        className="absolute md:-bottom-30 lg:-bottom-50 -bottom-15 left-0 w-full h-auto z-0"
       />
 
       <Image

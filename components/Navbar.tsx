@@ -65,7 +65,7 @@ const Navbar = () => {
         {/* NAVBAR */}
         <nav className="flex justify-between items-center h-20 px-6 md:px-12 transition-all duration-300 bg-green/90 backdrop-blur-3xl shadow-lg">
           {/* LOGO */}
-          <a href="https://samaranfoods.com">
+          <a href="/">
             <motion.div
               variants={itemVariants}
               initial="hidden"
@@ -153,7 +153,7 @@ const Navbar = () => {
               onClick={() => setMenuOpen(!menuOpen)}
               className={`text-2xl p-2 ${
                 pathname === "/about" ||
-                pathname === "/products" ||
+                pathname === "/samaran-dairy-products" ||
                 pathname === "/contact" ||
                 pathname === "/cart"
                   ? "text-black"

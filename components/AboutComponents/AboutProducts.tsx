@@ -19,7 +19,7 @@ function AboutProducts() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
 
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#64866E]">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#64866E]" lang='en'>
                 Made With Care
               </p>
 
@@ -82,7 +82,7 @@ function AboutProducts() {
                     {item.subtitle}
                   </p>
 
-                  <h3 className="text-3xl  font-berkshire text-[#1B4332] mt-2">
+                  <h3 className="text-3xl  font-berkshire text-[#1B4332] mt-2" lang='en'>
                     {item.title}
                   </h3>
 

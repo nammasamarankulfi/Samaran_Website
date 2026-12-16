@@ -12,7 +12,7 @@ function AboutHero() {
 
         <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase text-[#557763]">
          
-          <h2>Samaran Foods
+          <h2 lang="en">Samaran Foods
             <span> / </span>
           About Us
 
@@ -75,7 +75,7 @@ function AboutHero() {
               <div className="absolute -bottom-5 right-0 bg-white p-5 sm:p-6 shadow-xl shadow-[#1B4332]/10 rounded-xl w-[180px] lg:w-[230px]">
                 <div className="flex items-center gap-2 text-[#64866E]">
                   <Sparkles size={16} />
-                  <span className="text-[10px] font-bold tracking-widest uppercase">
+                  <span className="text-[10px] font-bold tracking-widest uppercase" lang="en">
                     Our Philosophy
                   </span>
                 </div>

@@ -73,7 +73,7 @@ const HomeSection = () => {
               textShadow: "3px 3px 8px rgba(0,0,0,0.6)",
             }}
           >
-            Freshly crafted kulfi, paneer, and other milk products made with
+            Freshly crafted kulfi, paneer, honey and other milk products made with
             100% pure milk by Samaran.
             <br />
             Bringing traditional dairy goodness with modern hygiene and
@@ -99,7 +99,7 @@ const HomeSection = () => {
         </motion.div>
 
         {/* Right Content */}
-        <aside className="relative flex items-center justify-center md:justify-end">
+        <aside className="relative flex items-center justify-center md:justify-end" lang="ta">
           <motion.blockquote
             className="text-xl sm:text-2xl font-serif text-right max-w-xs md:max-w-md"
             initial={{ opacity: 0, x: 50 }}

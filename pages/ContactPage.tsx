@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -7,17 +6,14 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 
-
-
 const ContactPageClient = () => {
   return (
     <div
-      className="w-full relative pt-15 mt-20 pb-9 px-6 md:px-20"
+      className="w-full relative pt-15 mt-20 pb-9 px-6 md:px-20 "
       style={{ fontFamily: "var(--font-poppins)" }}
     >
       {/* CONTENT */}
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 relative z-10">
-
+      <div className="max-w-5xl mx-auto grid md:grid-cols-1 lg:grid-cols-2  lg:gap-16 md:gap-10 relative z-10">
         {/* LEFT SECTION */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -26,7 +22,6 @@ const ContactPageClient = () => {
           transition={{ duration: 0.6 }}
           className="space-y-6"
         >
-
           {/* LOGO */}
           <Image
             src="/samaranLogo.webp"
@@ -38,12 +33,15 @@ const ContactPageClient = () => {
           />
 
           {/* SEO HEADING */}
-          <h1 className="sr-only">
-            Contact Samaran Foods – Pure Dairy Products in Ilayangudi
+          <h1
+            className="text-xl font-semibold uppercase"
+            style={{ fontFamily: "var(--font-inter)" }}
+          >
+            Contact Samaran Foods – Get in Touch for Fresh Dairy Products
           </h1>
 
           <h2
-            className="text-xl font-semibold uppercase"
+            className="text-md font-semibold uppercase"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             Samaran Foods Industries – Ilayangudi, Tamil Nadu
@@ -54,8 +52,7 @@ const ContactPageClient = () => {
             <MapPin className="mt-1 shrink-0" />
 
             <p>
-              <strong>Address:</strong>{" "}
-              Samaran Food Industries
+              <strong>Address:</strong> Samaran Food Industries
               <br />
               Ilayangudi, Sivaganga District,
               <br />
@@ -70,13 +67,9 @@ const ContactPageClient = () => {
             <strong>Phone:</strong>
 
             <span>
-              <a href="tel:+919629340194">
-                9629340194
-              </a>
+              <a href="tel:+919629340194">9629340194</a>
               {", "}
-              <a href="tel:+918489701768">
-                8489701768
-              </a>
+              <a href="tel:+918489701768">8489701768</a>
             </span>
           </p>
 
@@ -93,20 +86,19 @@ const ContactPageClient = () => {
 
           {/* DESCRIPTION */}
           <p className="text-gray-600 text-sm md:text-md">
-            Contact us for fresh and hygienic{" "}
-            <strong>dairy products</strong> including
-            <strong> kulfi</strong>, <strong>paneer</strong> and
-            <strong> milk</strong>. We are committed to providing
-            high-quality products with authentic taste.
+            Contact us for fresh and hygienic <strong>dairy products</strong>{" "}
+            including
+            <strong> kulfi</strong>, <strong>paneer</strong>,{" "}
+            <strong>honey</strong> and
+            <strong> milk</strong>. We are committed to providing high-quality
+            products with authentic taste.
           </p>
-
         </motion.div>
 
         {/* RIGHT SECTION - CONTACT FORM */}
         <div className="min-h-[520px]">
           <ContactForm />
         </div>
-
       </div>
     </div>
   );

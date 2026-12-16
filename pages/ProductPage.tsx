@@ -101,7 +101,6 @@ const ProductClient = () => {
   };
 
   const handleQuantitySelect = (productId: number, quantity: Quantity) => {
-
     setSelectedQuantities((prev) => ({
       ...prev,
       [productId]: quantity,
@@ -125,7 +124,9 @@ const ProductClient = () => {
       };
 
       const existingIndex = currentCart.findIndex(
-        (item) => item.productId === product.id && item.quantity.quantity === selectedQuantity.quantity
+        (item) =>
+          item.productId === product.id &&
+          item.quantity.quantity === selectedQuantity.quantity,
       );
 
       let updatedCart: CartItem[];
@@ -304,12 +305,12 @@ const ProductClient = () => {
             <span className="text-xs font-bold uppercase tracking-widest text-amber-800/80">
               Handpicked Collection
             </span>
-            <h2
+            <h1
               className="text-3xl sm:text-4xl text-[#1D3C6A] mt-1"
               style={{ fontFamily: "Berkshire Swash" }}
             >
-              Our Signature Products
-            </h2>
+             Explore Samaran Products
+            </h1>
           </div>
 
           <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-amber-950/10 shadow-sm overflow-x-auto">
@@ -361,52 +362,55 @@ const ProductClient = () => {
               transition={{ duration: 0.55 }}
               viewport={{ once: true, amount: 0.15 }}
               className="group relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center bg-white rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-6 lg:p-11 shadow-[0_20px_60px_rgba(29,60,106,0.06)] hover:shadow-[0_32px_85px_rgba(29,60,106,0.12)] border border-amber-950/[0.07] transition-all duration-500"
-            
-            
-            
             >
               {/* IMAGE COLUMN */}
-{item.newLaunch && (
-  <div className="absolute top-0 right-5 z-30 md:w-[145px] w-[90px]">
+              {item.newLaunch && (
+                <div className="absolute top-0 right-5 z-30 md:w-[145px] w-[90px]">
+                  {/* Fixed orange hook */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
+                    <div className="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-300 to-orange-600 shadow-[0_3px_8px_rgba(0,0,0,0.3)] border border-orange-300" />
+                  </div>
 
-    {/* Fixed orange hook */}
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
-      <div className="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-300 to-orange-600 shadow-[0_3px_8px_rgba(0,0,0,0.3)] border border-orange-300" />
-    </div>
+                  {/* Swinging hanger */}
+                  <motion.div
+                    className="origin-top"
+                    style={{ transformOrigin: "50% 0%" }}
+                    animate={{
+                      rotate: [-9, 9, -7, 7, -3, 3, 0],
+                    }}
+                    transition={{
+                      duration: 4,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                      repeatDelay: 0.15,
+                    }}
+                  >
+                    {/* Hanging strings */}
+                    <svg
+                      viewBox="0 0 145 65"
+                      className="w-full md:h-[65px] h-[40px]  overflow-visible"
+                    >
+                      <line
+                        x1="72.5"
+                        y1="0"
+                        x2="17"
+                        y2="63"
+                        stroke="#fff9e9"
+                        strokeWidth="2.5"
+                      />
+                      <line
+                        x1="72.5"
+                        y1="0"
+                        x2="128"
+                        y2="63"
+                        stroke="#fff9e9"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
 
-    {/* Swinging hanger */}
-    <motion.div
-      className="origin-top"
-      style={{ transformOrigin: "50% 0%" }}
-      animate={{
-        rotate: [-9, 9, -7, 7, -3, 3, 0],
-      }}
-      transition={{
-        duration: 4,
-        ease: "easeInOut",
-        repeat: Infinity,
-        repeatDelay: 0.15,
-      }}
-    >
-      {/* Hanging strings */}
-      <svg
-        viewBox="0 0 145 65"
-        className="w-full md:h-[65px] h-[40px]  overflow-visible"
-      >
-        <line
-          x1="72.5" y1="0" x2="17" y2="63"
-          stroke="#fff9e9"
-          strokeWidth="2.5"
-        />
-        <line
-          x1="72.5" y1="0" x2="128" y2="63"
-          stroke="#fff9e9"
-          strokeWidth="2.5"
-        />
-      </svg>
-
-      {/* Hanging board */}
-      <div className="
+                    {/* Hanging board */}
+                    <div
+                      className="
         relative -mt-[2px]
         bg-gradient-to-br from-[#fffdf5] via-[#f5eddb] to-[#e8dcc5]
         border-[3px] border-white
@@ -416,39 +420,36 @@ const ProductClient = () => {
         md:h-auto
         shadow-[0_10px_25px_rgba(0,0,0,0.3)]
         ring-1 ring-black/10
-      ">
+      "
+                    >
+                      {/* Inner border */}
+                      <div className="absolute inset-[4px] border border-[#d8c9aa]/70 pointer-events-none" />
 
-        {/* Inner border */}
-        <div className="absolute inset-[4px] border border-[#d8c9aa]/70 pointer-events-none" />
+                      <div className="relative z-10">
+                        <p className="text-[8px] font-black md:tracking-[2px] text-orange-600">
+                          ✦ JUST ARRIVED ✦
+                        </p>
 
-        <div className="relative z-10">
+                        <h3
+                          className="md:text-xl text-sm font-black leading-none tracking-tight text-black mt-2"
+                          style={{ fontFamily: "var(--font-oswald)" }}
+                        >
+                          NEW
+                        </h3>
 
-          <p className="text-[8px] font-black md:tracking-[2px] text-orange-600">
-            ✦ JUST ARRIVED ✦
-          </p>
+                        <div className="h-[3px] w-[85%] mx-auto my-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent hidden md:block" />
 
-          <h3
-            className="md:text-xl text-sm font-black leading-none tracking-tight text-black mt-2"
-            style={{ fontFamily: "var(--font-oswald)" }}
-          >
-            NEW
-          </h3>
-
-          <div className="h-[3px] w-[85%] mx-auto my-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent hidden md:block" />
-
-          <h4
-            className="md:text-2xl text-sm  font-black leading-none tracking-wide text-[#1D3C6A]"
-            style={{ fontFamily: "var(--font-oswald)" }}
-          >
-            LAUNCH
-          </h4>
-
-
-        </div>
-      </div>
-    </motion.div>
-  </div>
-)}
+                        <h4
+                          className="md:text-2xl text-sm  font-black leading-none tracking-wide text-[#1D3C6A]"
+                          style={{ fontFamily: "var(--font-oswald)" }}
+                        >
+                          LAUNCH
+                        </h4>
+                      </div>
+                    </div>
+                  </motion.div>
+                </div>
+              )}
               <div
                 className={`lg:col-span-6 flex justify-center ${
                   isEven ? "lg:order-2" : "lg:order-1"
@@ -460,7 +461,7 @@ const ProductClient = () => {
                   />
 
                   <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-[#FAF6EE] p-2 sm:p-3 ring-1 ring-amber-950/10 shadow-md">
-                  {/* <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-[#FAF6EE] p-2 sm:p-3"> */}
+                    {/* <div className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-[#FAF6EE] p-2 sm:p-3"> */}
                     <div className="relative overflow-hidden rounded-[1.5rem]">
                       <Image
                         src={item.image}
@@ -498,7 +499,10 @@ const ProductClient = () => {
                   isEven ? "lg:order-1" : "lg:order-2"
                 }`}
               >
-                <p className="text-xs font-bold text-amber-800/85 tracking-wide mb-1">
+                <p
+                  className="text-xs font-bold text-amber-800/85 tracking-wide mb-1"
+                  lang="ta"
+                >
                   {item.tamilSubtitle}
                 </p>
                 <h3
@@ -545,6 +549,7 @@ const ProductClient = () => {
                       <p
                         className="text-slate-600 text-sm  sm:text-base leading-relaxed"
                         style={{ fontFamily: "Catamaran" }}
+                        lang="ta"
                       >
                         {item.description}
                       </p>

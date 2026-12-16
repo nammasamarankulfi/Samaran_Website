@@ -12,7 +12,7 @@ function WhyChooseUs() {
 
           <div className="lg:col-span-5 lg:sticky lg:top-32 self-start">
 
-            <p className="text-xs tracking-[0.2em] font-semibold uppercase text-[#64866E]">
+            <p className="text-xs tracking-[0.2em] font-semibold uppercase text-[#64866E]" lang='en'>
               Why Samaran
             </p>
 

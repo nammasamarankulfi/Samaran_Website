@@ -30,7 +30,7 @@ const ProductSection = () => {
             Our Products
           </h2>
 
-          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
             {HomeProductsData.map((item) => (
               <motion.div
                 key={item.id}

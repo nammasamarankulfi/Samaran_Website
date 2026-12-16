@@ -14,7 +14,7 @@ function OurStory() {
             viewport={{ once: true }}
             className="lg:col-span-5"
           >
-            <p className="text-xs tracking-[0.2em] uppercase font-semibold text-[#64866E]">
+            <p className="text-xs tracking-[0.2em] uppercase font-semibold text-[#64866E]" lang="en">
               Our Story
             </p>
 
@@ -52,7 +52,7 @@ function OurStory() {
 
             <div className="flex items-center gap-4 mt-10">
               <div className="w-12 h-px bg-[#64866E]" />
-              <span className="text-xs uppercase tracking-[0.2em] text-[#64866E]">
+              <span className="text-xs uppercase tracking-[0.2em] text-[#64866E]" lang="en">
                 Our Journey Continues
               </span>
             </div>

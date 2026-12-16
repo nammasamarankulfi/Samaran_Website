@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "Samaran Dairy Products | Kulfi, Paneer & Pure Honey in Ilayangudi",
   },
   description:
-    "Explore Samaran Foods dairy products including traditional kulfi, fresh paneer and pure honey. Quality products with authentic taste in Ilayangudi.",
+    "Explore Samaran Foods dairy products including traditional kulfi, fresh paneer and pure honey. Authentic taste and quality, made fresh in Ilayangudi.",
 
   keywords: [
     "samaran foods",

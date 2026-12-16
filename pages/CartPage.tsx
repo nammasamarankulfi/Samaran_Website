@@ -163,9 +163,12 @@ const CartPage = () => {
   };
 
   // REMOVE PRODUCT
-  const handleRemove = (productId: number) => {
+  const handleRemove = (productId: number,itemQuantity : string) => {
+
+     
     const updatedCart = cartItems.filter(
-      (item) => item.productId !== productId,
+     (item) =>
+      !(item.productId === productId && item.quantity.quantity === itemQuantity)
     );
 
     saveCart(updatedCart);
@@ -354,7 +357,7 @@ const CartPage = () => {
 
                           {/* REMOVE */}
                           <button
-                            onClick={() => handleRemove(item.productId)}
+                            onClick={() => handleRemove(item.productId,item.quantity.quantity)}
                             className="text-red-500 text-sm font-semibold hover:text-red-700"
                           >
                             Remove
@@ -372,23 +375,10 @@ const CartPage = () => {
                               Pack Size
                             </label>
 
-                            <select
-                              id={`quantity-${item.productId}`}
-                              value={item.quantity.quantity}
-                              onChange={(e) =>
-                                handleQuantityChange(
-                                  item.productId,
-                                  e.target.value,
-                                )
-                              }
-                              className="w-30 sm:max-w-48 px-4 py-3 rounded-xl border border-slate-200 bg-[#FFFDF9] text-[#1D3C6A] font-semibold outline-none focus:border-emerald-600"
-                            >
-                              {item.quickQuantities.map((qty) => (
-                                <option key={qty.quantity} value={qty.quantity}>
-                                  {qty.quantity} {item.unitShort}
-                                </option>
-                              ))}
-                            </select>
+                           
+                             <div className="w-25  px-4 py-3 rounded-xl border border-slate-200 bg-[#FFFDF9] text-[#1D3C6A] font-semibold outline-none focus:border-emerald-600">
+                         <p>{item.quantity.quantity} {item.unitShort} </p>
+                          </div>
                           </div>
 
                           {/* NUMBER OF PRODUCTS */}
@@ -530,7 +520,7 @@ const CartPage = () => {
           onClick={() => setIsCheckoutModalOpen(false)}
         >
           <div
-            className="bg-white w-full max-w-md rounded-3xl p-6 md:p-8 border border-amber-100 shadow-2xl relative"
+            className="bg-white w-full max-w-xl rounded-3xl p-6 md:p-8 border border-amber-100 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* CLOSE BUTTON */}

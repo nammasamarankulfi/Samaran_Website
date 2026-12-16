@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "About Samaran Foods – Our Story & Quality",
+    absolute: "About Samaran Foods | Our Story, Tradition & Quality",
   },
   description:
-    "Samaran Foods offers 100% pure and fresh dairy products including kulfi, paneer. Made with traditional taste and modern hygiene to ensure real quality in every bite.",
+    "Discover the story behind Samaran Foods. We craft 100% pure, fresh kulfi, paneer and dairy products with traditional taste and modern hygiene standards",
 
   keywords: [
     "dairy products",
@@ -24,13 +24,14 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "/about",
+    canonical: "/about"
   },
+
 
   openGraph: {
     title: "About us - Samaran Foods | Trusted Dairy Brand",
     description:
-      "100% pure and fresh dairy products made with real taste and trusted quality.",
+      "Discover the story behind Samaran Foods. We craft 100% pure, fresh kulfi, paneer and dairy products with traditional taste and modern hygiene standards",
     url: "/about",
     siteName: "Samaran Foods",
     images: [
@@ -81,8 +82,11 @@ export default function AboutPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-
+      <div lang="ta">
       <AboutPageClient />
+
+      </div>
+
     </>
   );
 }

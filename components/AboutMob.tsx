@@ -82,6 +82,7 @@ const AboutMob = () => {
         <p
           className="text-gray-700 leading-relaxed mb-4"
           style={{ fontFamily: "Poppins", fontWeight: "400" }}
+          lang="ta"
         >
           Samaran என்பது தூய்மையும் தரமும் கொண்ட பால் சார்ந்த உணவுப் பொருட்களை
           தயாரிக்கும் நம்பிக்கைக்குரிய நிறுவனம். எங்கள் தயாரிப்புகளில் உண்மையான

@@ -3,13 +3,13 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Samaran Foods - Traditional Kulfi, Fresh Paneer & Pure Honey"
-  }
- ,
+    absolute:
+      "Samaran Foods | Buy Traditional Kulfi, Fresh Paneer & Pure Honey",
+  },
   description:
-    "Discover Samaran Foods for traditional kulfi, fresh paneer and pure honey in Ilayangudi, Tamil Nadu.",
+    "Discover Samaran Foods for traditional kulfi, fresh paneer and pure honey in Ilayangudi, Tamil Nadu. 100% pure, fresh and hygienically made.",
 
-      openGraph: {
+  openGraph: {
     title: "Samaran Foods - Fresh Dairy Products",
     description: "Discover fresh Kulfi, Paneer and Honey from Samaran Foods.",
     url: "/",
@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Samaran Foods - Traditional Kulfi, Fresh Paneer & Pure Honey",
-    description:  "Explore traditional Kulfi, fresh Paneer and pure Honey from Samaran Foods.",
+    description:
+      "Explore traditional Kulfi, fresh Paneer and pure Honey from Samaran Foods.",
     images: ["/banner/samaran_banner.webp"],
   },
 

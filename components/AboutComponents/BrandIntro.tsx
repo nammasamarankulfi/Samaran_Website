@@ -8,7 +8,7 @@ function BrandIntro() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
 
             <div className="md:col-span-7">
-              <p className="text-xs tracking-[0.2em] uppercase text-[#B5CFB9]">
+              <p className="text-xs tracking-[0.2em] uppercase text-[#B5CFB9]" lang="en">
                 Who We Are
               </p>
 

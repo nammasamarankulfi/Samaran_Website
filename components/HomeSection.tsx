@@ -1,56 +1,54 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
-import Image from "next/image";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8 },
-  },
-};
+import { getImageProps } from "next/image";
+import { motion } from "motion/react";
 
 const HomeSection = () => {
+  const common = {
+    alt: "Samaran Products",
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+  };
+
+  const {
+    props: { srcSet: desktopSrcSet, ...rest },
+  } = getImageProps({
+    ...common,
+    src: "/nammaSamaranProduct.webp",
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...common,
+    src: "/nammaSamaranProductMob.webp",
+  });
+
   return (
     <section
       id="homeSection"
-      className="relative isolate min-h-[650px] lg:min-h-[700px] lg:min-h-screen overflow-hidden text-white"
+      className="relative isolate min-h-[650px] lg:min-h-screen overflow-hidden text-white"
     >
-      {/* Desktop Background */}
-      <Image
-        src="/nammaSamaranProduct.webp"
-        alt="Samaran Products"
-        fill
-        priority
-        sizes="80vw"
-        className="hidden md:block object-cover object-center "
-      />
-
-      {/* Mobile Background */}
-      <Image
-        src="/nammaSamaranProductMob.webp"
-        alt="Samaran Products"
-        fill
-        priority
-        sizes="80vw"
-        className="block md:hidden object-cover object-center"
-      />
+      <picture>
+        <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+        <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
+        <img
+          {...rest}
+          alt="Samaran Products"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          fetchPriority="high"
+        />
+      </picture>
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/30 -z-0" />
 
       {/* Content */}
       <main className="relative z-10 max-w-7xl mx-auto min-h-[650px] lg:min-h-[700px] px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        {/* Left Content */}
-        <motion.div
-          className="text-left md:pl-4"
-          initial="hidden"
-          animate="show"
-          variants={fadeUp}
-        >
+    
+        <div className="text-left md:pl-4">
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-serif leading-tight mt-15 mb-5"
             style={{
@@ -81,7 +79,7 @@ const HomeSection = () => {
           </h2>
 
           {/* Buttons */}
-          <div className="flex gap-4 flex-wrap items-center ">
+          <div className="flex gap-4 flex-wrap items-center">
             <Link
               href="/samaran-dairy-products"
               className="bg-white text-green-700 lg:px-6 px-4 py-3 rounded-full font-medium shadow transition-transform duration-300 hover:scale-105 active:scale-95"
@@ -96,7 +94,7 @@ const HomeSection = () => {
               Enquire Now
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right Content */}
         <aside className="relative flex items-center justify-center md:justify-end" lang="ta">

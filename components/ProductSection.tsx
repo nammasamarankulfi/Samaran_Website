@@ -1,11 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@mui/material";
+
 import Image from "next/image";
 import Link from "next/link";
-
-import productSectionBg from "../public/productSectionBg.webp";
 
 import { HomeProductsData } from "@/data/HomePageData";
 
@@ -15,9 +13,12 @@ const ProductSection = () => {
       {/* PRODUCT SECTION */}
       <section className="w-full py-10 min-h-[90vh] relative bg-cover bg-center bg-no-repeat px-6">
         <Image
-          src={productSectionBg}
+          src="/productSectionBg.webp"
           alt="Product section background"
           fill
+          loading="lazy"
+          sizes="100vw"
+         
           className="object-cover object-center -z-10"
         />
         <div className="absolute inset-0 bg-black/30"></div>
@@ -74,11 +75,11 @@ const ProductSection = () => {
                   src={item.img}
                   alt={item.title}
                   title={item.title}
-                  width={600}
-                  height={400}
+                  width={405}
+                  height={360}
                   loading="lazy"
                   className="w-full h-72 object-cover rounded-xl mb-5"
-                  sizes="(max-width: 640px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 90vw, 405px"
                 />
 
                 {/* PRODUCT TITLE */}
@@ -97,7 +98,6 @@ const ProductSection = () => {
                 <Link
                   href="/samaran-dairy-products"
                   className="mt-1 block w-full font-oswald bg-[#166534] hover:bg-[#14532d] transition-colors text-white text-center py-3 rounded-xl "
-                 
                 >
                   More Details
                 </Link>

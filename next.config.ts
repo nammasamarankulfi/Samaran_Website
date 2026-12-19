@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    optimizeCss: true
   },
   cacheComponents: true,
   partialPrefetching: true,

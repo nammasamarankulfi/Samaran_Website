@@ -1,8 +1,6 @@
 "use client"
 
 import { motion } from "framer-motion";
-import kulfi from "../public/kulfi_about.webp";
-import yellowKulfi from "../public/yellow-kulfi-about.webp";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -17,12 +15,14 @@ const AboutMob = () => {
         viewport={{ once: true }}
       >
         <Image
-          src={kulfi}
+          src="/kulfi_about.webp"
           className="w-full h-full object-cover"
           alt="kulfi"
           loading="lazy"
-          width={200}
-          height={200}
+         width={216}
+  height={216}
+  sizes="216px"
+
         />
       </motion.div>
 
@@ -35,11 +35,12 @@ const AboutMob = () => {
         viewport={{ once: true }}
       >
         <Image
-          src={yellowKulfi}
+          src="/yellow-kulfi-about.webp"
           className="w-full h-full object-cover"
           loading="lazy"
-          width={200}
-          height={200}
+        width={176}
+  height={176}
+  sizes="176px"
           alt="kulfi"
         />
       </motion.div>
@@ -61,7 +62,7 @@ const AboutMob = () => {
         initial={{ opacity: 0, scale: 0.7, y: 40 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2 }}
-        
+        viewport={{once:true}}
         className="px-5"
       >
         <div className="flex flex-col justify-center items-center">

@@ -1,8 +1,5 @@
 "use client"
 import { motion } from "framer-motion";
-import kulfi from "../public/kulfi_about.webp";
-import yellowKulfi from "../public/yellow-kulfi-about.webp";
-import wave from "../public/milkWaves.webp";
 import Link from "next/link";
 import AboutMob from "./AboutMob";
 import Image from "next/image";
@@ -13,10 +10,12 @@ const AboutSection = () => {
 
       <section className="w-full lg:min-h-[90vh] md:min-h-[55vh] bg-white lg:py-10 py-5 relative  overflow-hidden">
         <Image
-          src={wave}
-          loading="lazy"
-          width={1200}
+          src="/milkWaves.webp"
           alt="milk wave"
+           width={1200}
+  height={200}
+  loading="lazy"
+  sizes="100vw"
           className="w-auto lg:scale-x-[2] scale-[1.5] absolute h-30 md:h-40 -top-5 lg:-top-6  z-0 "
         />
         <div className="max-w-6xl mx-auto mt-20 px-6">
@@ -40,7 +39,7 @@ const AboutSection = () => {
                 transition={{ duration: 1, ease: "easeOut" }}
               >
                 <Image
-                  src={kulfi}
+                  src="/kulfi_about.webp"
                   className="w-full h-full object-center"
                   alt="kulfi"
                   width={500}
@@ -57,7 +56,7 @@ const AboutSection = () => {
                 transition={{ duration: 1, ease: "easeOut" }}
               >
                 <Image
-                  src={yellowKulfi}
+                  src="/yellow-kulfi-about.webp"
                   className="w-full h-full object-cover"
                   alt="yellow Kulfi"
                   loading="lazy"

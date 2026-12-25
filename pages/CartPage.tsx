@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import{
+  SamaranThermalPrinter,
+} from "@/components/ReceiptPrinter";
 
 type Quantity = {
   quantity: string;
@@ -46,6 +48,22 @@ const CartPage = () => {
     address: "",
   });
   const [formError, setFormError] = useState("");
+  const [receiptDate, setReceiptDate] = useState("");
+
+  // SET CURRENT DATE FOR RECEIPT
+  useEffect(() => {
+    const now = new Date();
+    const formatted = now.toLocaleString("en-IN", {
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    setReceiptDate(formatted);
+  }, []);
 
   // LOAD CART
   useEffect(() => {
@@ -58,7 +76,6 @@ const CartPage = () => {
         const updatedCart: CartItem[] = parsedCart.map((item: any) => {
           const pricePerUnit = item.pricePerUnit;
 
-          // RESTORE QUANTITIES
           const quickQuantities: Quantity[] = Array.isArray(
             item.quickQuantities,
           )
@@ -79,7 +96,6 @@ const CartPage = () => {
               })
             : [];
 
-          // RESTORE SELECTED QUANTITY
           const savedQuantity =
             typeof item.quantity === "object" && item.quantity !== null
               ? String(item.quantity.quantity)
@@ -102,7 +118,6 @@ const CartPage = () => {
         });
 
         setCartItems(updatedCart);
-
         localStorage.setItem("cart", JSON.stringify(updatedCart));
       }
     } catch (error) {
@@ -116,33 +131,8 @@ const CartPage = () => {
   // SAVE CART
   const saveCart = (updatedCart: CartItem[]) => {
     setCartItems(updatedCart);
-
     localStorage.setItem("cart", JSON.stringify(updatedCart));
     window.dispatchEvent(new Event("cartUpdated"));
-  };
-
-  // CHANGE PACK SIZE
-  const handleQuantityChange = (productId: number, quantityValue: string) => {
-    const updatedCart = cartItems.map((item) => {
-      if (item.productId !== productId) {
-        return item;
-      }
-
-      const selectedQuantity = item.quickQuantities.find(
-        (qty) => qty.quantity === quantityValue,
-      );
-
-      if (!selectedQuantity) {
-        return item;
-      }
-
-      return {
-        ...item,
-        quantity: selectedQuantity,
-      };
-    });
-
-    saveCart(updatedCart);
   };
 
   // CHANGE NUMBER OF PRODUCTS
@@ -163,12 +153,13 @@ const CartPage = () => {
   };
 
   // REMOVE PRODUCT
-  const handleRemove = (productId: number,itemQuantity : string) => {
-
-     
+  const handleRemove = (productId: number, itemQuantity: string) => {
     const updatedCart = cartItems.filter(
-     (item) =>
-      !(item.productId === productId && item.quantity.quantity === itemQuantity)
+      (item) =>
+        !(
+          item.productId === productId &&
+          item.quantity.quantity === itemQuantity
+        ),
     );
 
     saveCart(updatedCart);
@@ -190,6 +181,10 @@ const CartPage = () => {
     (total, item) => total + getProductTotal(item),
     0,
   );
+  const orderCode = `SM-${String(totalProducts).padStart(2, "0")}${String(
+    Math.round(cartTotal) % 99,
+  ).padStart(2, "0")}`;
+
 
   // OPEN POPUP MODAL
   const handleOpenCheckoutModal = () => {
@@ -221,7 +216,6 @@ const CartPage = () => {
     }
 
     setFormError("");
-
     const phoneNumber = "919629340194";
 
     const itemsList = cartItems
@@ -241,6 +235,7 @@ const CartPage = () => {
       `*SAMARAN PRODUCTS*\n` +
       `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
       `👤 *CUSTOMER DETAILS:*\n` +
+      `• *Bill NO:* ${orderCode}\n` +
       `• *Name:* ${trimmedName}\n` +
       `• *Contact:* ${trimmedPhone}\n` +
       `• *Address:* ${trimmedAddress}\n\n` +
@@ -278,7 +273,7 @@ const CartPage = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#FFFDF9] px-4 py-30 md:px-10">
+    <main className="min-h-screen bg-[#FFFDF9] px-4 py-30 md:px-10 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         {/* HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
@@ -351,14 +346,20 @@ const CartPage = () => {
                             </h2>
 
                             <p className="text-sm text-slate-500 mt-1">
-                              Select your preferred pack size
+                              Selected pack size: {item.quantity.quantity}{" "}
+                              {item.unitShort}
                             </p>
                           </div>
 
                           {/* REMOVE */}
                           <button
-                            onClick={() => handleRemove(item.productId,item.quantity.quantity)}
-                            className="text-red-500 text-sm font-semibold hover:text-red-700"
+                            onClick={() =>
+                              handleRemove(
+                                item.productId,
+                                item.quantity.quantity,
+                              )
+                            }
+                            className="text-red-500 text-sm font-semibold hover:text-red-700 cursor-pointer"
                           >
                             Remove
                           </button>
@@ -368,17 +369,15 @@ const CartPage = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
                           {/* PACK SIZE */}
                           <div className="flex flex-col gap-2">
-                            <label
-                              htmlFor={`quantity-${item.productId}`}
-                              className="text-sm font-semibold text-slate-700"
-                            >
+                            <p className="text-sm font-semibold text-slate-700">
                               Pack Size
-                            </label>
+                            </p>
 
-                           
-                             <div className="w-25  px-4 py-3 rounded-xl border border-slate-200 bg-[#FFFDF9] text-[#1D3C6A] font-semibold outline-none focus:border-emerald-600">
-                         <p>{item.quantity.quantity} {item.unitShort} </p>
-                          </div>
+                            <div className="w-fit px-4 py-3 rounded-xl border border-slate-200 bg-[#FFFDF9] text-[#1D3C6A] font-semibold">
+                              <p>
+                                {item.quantity.quantity} {item.unitShort}
+                              </p>
+                            </div>
                           </div>
 
                           {/* NUMBER OF PRODUCTS */}
@@ -400,7 +399,7 @@ const CartPage = () => {
                                 }
                                 disabled={item.count <= 1}
                                 aria-label="Decrease product count"
-                                className="w-10 h-10 rounded-xl border border-slate-200 text-[#1D3C6A] flex items-center justify-center hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                                className="w-10 h-10 rounded-xl border border-slate-200 text-[#1D3C6A] flex items-center justify-center hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                               >
                                 <span className="text-xl">−</span>
                               </button>
@@ -421,7 +420,7 @@ const CartPage = () => {
                                   )
                                 }
                                 aria-label="Increase product count"
-                                className="w-10 h-10 rounded-xl bg-[#1D3C6A] text-white flex items-center justify-center hover:bg-[#142d50] transition"
+                                className="w-10 h-10 rounded-xl bg-[#1D3C6A] text-white flex items-center justify-center hover:bg-[#142d50] transition cursor-pointer"
                               >
                                 <span className="text-xl">+</span>
                               </button>
@@ -449,65 +448,22 @@ const CartPage = () => {
               })}
             </div>
 
-            {/* PRICE SUMMARY */}
-            <div className="w-full lg:w-96 shrink-0 lg:sticky lg:top-28 bg-white rounded-3xl p-6 md:p-8 border border-amber-100 shadow-sm">
-              <h2 className="text-xl font-bold text-[#1D3C6A] mb-6">
-                Order Summary
-              </h2>
-
-              <div className="space-y-4">
-                {/* TOTAL PRODUCTS */}
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-600">Total Products</span>
-
-                  <span className="font-semibold text-[#1D3C6A]">
-                    {totalProducts}
-                  </span>
-                </div>
-
-                {/* SUBTOTAL */}
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-600">Subtotal</span>
-
-                  <span className="font-semibold text-[#1D3C6A]">
-                    {formatPrice(cartTotal)}
-                  </span>
-                </div>
-
-                {/* DELIVERY */}
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-600">Delivery Charges</span>
-
-                  <span className="text-sm text-slate-500">Not included</span>
-                </div>
-
-                {/* FINAL TOTAL */}
-                <div className="border-t border-slate-200 pt-5 flex justify-between items-center">
-                  <span className="text-lg font-bold text-[#1D3C6A]">
-                    Total Amount
-                  </span>
-
-                  <span className="text-2xl font-bold text-emerald-700">
-                    {formatPrice(cartTotal)}
-                  </span>
-                </div>
-              </div>
-
-              {/* PROCEED TO CHECKOUT */}
-              <button
-                type="button"
-                className="w-full mt-7 bg-emerald-700 hover:bg-emerald-800 text-white py-4 rounded-xl font-bold transition cursor-pointer"
-                onClick={handleOpenCheckoutModal}
-              >
-                Proceed to Checkout
-              </button>
-
-              <Link
-                href="/samaran-dairy-products"
-                className="block text-center text-sm text-[#1D3C6A] font-semibold mt-5 hover:underline"
-              >
-                Continue Shopping
-              </Link>
+            {/* RECEIPT PRINTER ORDER SUMMARY */}
+            <div className="w-full lg:w-[370px] shrink-0 lg:sticky lg:top-24">
+              <SamaranThermalPrinter
+                items={cartItems.map((item) => ({
+                  id: `${item.productId}-${item.quantity.quantity}`,
+                  name: item.name,
+                  packSize: `${item.quantity.quantity}${item.unitShort}`,
+                  count: item.count,
+                  price: Number(item.quantity.price),
+                }))}
+                orderCode={orderCode}
+                totalProducts={totalProducts}
+                cartTotal={cartTotal}
+                onCheckout={handleOpenCheckoutModal}
+                continueShoppingHref="/samaran-dairy-products"
+              />
             </div>
           </div>
         )}
@@ -528,7 +484,7 @@ const CartPage = () => {
               type="button"
               onClick={() => setIsCheckoutModalOpen(false)}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer"
             >
               ✕
             </button>
